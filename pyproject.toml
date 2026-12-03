@@ -1,3 +1,59 @@
 [build-system]
 requires = ["setuptools>=70.1", "numpy>=2.0"]
 build-backend = "setuptools.build_meta"
+
+[project]
+name = "pytrades"
+dynamic = ["version"]
+description = "TRADES: TRAnsits and Dynamics of Exoplanetary Systems"
+readme = "README.md"
+requires-python = ">=3.9"
+# license = "GPL-3.0-or-later"
+authors = [
+    {name = "Luca Borsato", email = "borsato.luca@gmail.com"},
+    {name = "Luca Borsato", email = "luca.borsato@inaf.it"},
+]
+keywords = ["astronomy", "exoplanets", "dynamics", "transits"]
+license-files = ["LICENSE_gpl-3.0.txt"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    # "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Astronomy",
+]
+
+dependencies = [
+    "emcee",
+    "h5py",
+    "matplotlib",
+    "numpy>=1.23.5",
+    "pandas",
+    "pygtc",
+    "pytransit",
+    "pyyaml",
+    "scipy",
+    "dill",
+]
+
+[project.urls]
+Homepage = "https://github.com/lucaborsato/trades"
+Documentation = "https://github.com/lucaborsato/trades/blob/main/README.md"
+Repository = "https://github.com/lucaborsato/trades"
+Issues = "https://github.com/lucaborsato/trades/issues"
+
+[project.scripts]
+trades_emcee_run = "pytrades.trades_emcee_run:main"
+trades_emcee_analysis = "pytrades.trades_emcee_analysis:main"
+trades_dynesty_run = "pytrades.trades_dynesty_run:main"
+trades_dynesty_analysis = "pytrades.trades_dynesty_analysis:main"
+trades_ultranest_run = "pytrades.trades_ultranest_run:main"
+trades_config_gui = "trades_gui.cli:main"
+
+[project.optional-dependencies]
+dynesty = ["dynesty"]
+ultranest = ["ultranest"]
+gui = ["streamlit>=1.25"]
+all = ["dynesty", "ultranest", "streamlit>=1.25"]
+
+

@@ -214,20 +214,21 @@ For the mathematical and computational description see  [Borsato et al. (2014)][
 
 ### How to run TRADES {#run_trades}
 
-Main way to run `TRADES` with `python+PyDE+emcee`:  
+Main way to run `TRADES` with `python+PyDE+emcee` (the `trades_*` commands are installed by `pip install .` from the `dev/` folder, or `pip install pytrades`):  
 
 ```bash
   cd /path/to/exoplanet/system/path
-  python /path/to/trades/pytrades/trades_emcee.py --input configuration.yml
+  trades_emcee_run --input configuration.yml
 ```
 
 After it finished you can obtain the analysis and human-readable output with:  
 
 ```bash
   cd /path/to/exoplanet/system/path/
-  python /path/to/trades/pytrades/trades_emcee_analysis.py --input configuration.yml
+  trades_emcee_analysis --input configuration.yml
 ```
 
+Alternative sampler commands: `trades_dynesty_run`, `trades_dynesty_analysis` and `trades_ultranest_run` (require the optional `dynesty`/`ultranest` extras, e.g. `pip install "pytrades[all]"`).  
 An example of a `configuration.yml` file in [configuration.yml](trades_example/base_2p/configuration.yml).  
 The folder `/path/to/exoplanet/system/path/` must have the files described later in _Files needed by TRADES_  
 

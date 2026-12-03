@@ -1,8 +1,8 @@
-from pathlib import Path
 import shlex
 import shutil
 import subprocess
 import sys
+from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from setuptools import Extension, setup
@@ -42,12 +42,28 @@ class BuildTradesExtension(build_ext):
 
 
 setup(
-    name="trades",
+    name="pytrades",
     version=metadata["__version__"],
     author=metadata["__author__"],
     author_email=metadata["__author_email__"],
     url=metadata["__url__"],
-    packages=["pytrades"],
+    packages=["pytrades", "trades_gui"],
+    entry_points={
+        "console_scripts": [
+            "trades_emcee_run = pytrades.trades_emcee_run:main",
+            "trades_emcee_analysis = pytrades.trades_emcee_analysis:main",
+            "trades_dynesty_run = pytrades.trades_dynesty_run:main",
+            "trades_dynesty_analysis = pytrades.trades_dynesty_analysis:main",
+            "trades_ultranest_run = pytrades.trades_ultranest_run:main",
+            "trades_config_gui = trades_gui.cli:main",
+        ]
+    },
+    extras_require={
+        "dynesty": ["dynesty"],
+        "ultranest": ["ultranest"],
+        "gui": ["streamlit>=1.25"],
+        "all": ["dynesty", "ultranest", "streamlit>=1.25"],
+    },
     ext_modules=[Extension("pytrades.pytrades_lib", sources=[])],
     cmdclass={"build_ext": BuildTradesExtension},
     install_requires=[
@@ -60,6 +76,7 @@ setup(
         "pytransit",
         "pyyaml",
         "scipy",
+        "dill"
     ],
     license=metadata["__license__"],
     description=metadata["__description__"],

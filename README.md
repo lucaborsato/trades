@@ -36,7 +36,13 @@ If you use Ubuntu's system Python, install its development headers with `sudo ap
 In your Python environment, clone the repository and install it with pip:
 
 ```bash
-git clone https://github.com/LucaMalavolta/trades.git
+pip install pytrades
+```
+
+or  
+
+```bash
+git clone https://github.com/lucaborsato/trades.git
 cd trades
 python -m pip install .
 cd ..
@@ -508,26 +514,37 @@ To use as it was _initially_ intended (in `python`) you can:
 
 1. copy a folder in [trades_example](trades_example) based on the number of planets (i.e. 2p for 2, 3 for 3p, and so on). The `base_2p_grid` is a version for the old `Fortran` grid version.  
 2. copy inside the folder, if not present, the [configuration.yml](trades_example/configuration.yml) and adapt the `run` section, change `PyDE` and `emcee` sections etc (`ultranest` and `dynesty` in development, not fully tested).  
-3. from terminal type:  
-  > `python /path/to/pytrades/trades_emcee.py --input configuration.yml`  
+3. install the package with `pip install .` from the `dev/` folder (or `pip install pytrades` once published) and from terminal type:  
+  > `trades_emcee_run --input configuration.yml`  
 4. after it finished you have to modify the `analysis`, `OC` and `RV` sections of the `configuration.yml` file and you will have the analysis results with  
-  > `python /path/to/pytrades/trades_emcee_analysis.py --input configuration.yml`  
+  > `trades_emcee_analysis --input configuration.yml`  
+
+The `pip install` also provides the alternative sampler commands `trades_dynesty_run`, `trades_dynesty_analysis` and `trades_ultranest_run` (the latter two require the optional `dynesty`/`ultranest` extra packages, e.g. `pip install "pytrades[all]"`).  
 
 With `trades` version `v2.22.0`, it is now possible to use a Graphical User Interface (GUI) to create the folder with all needed files.
-Enter the `trades_gui` folder, add the required dependences with `pip install -r requirements.txt`, and then from a terminal type:  
+The GUI requires the optional `streamlit` dependency: install it with `pip install "pytrades[gui]"` (or `pip install "pytrades[all]"`) and then from a terminal type:  
 ```bash
-    ./run.sh
+    trades_config_gui
 ```
-or  
-```bash
-    streamlit run app.py
-```
+Extra `streamlit run` arguments can be appended, e.g. `trades_config_gui --server.headless true --server.port 85xx`.  
+From a source checkout you can still run it directly with `streamlit run app.py` inside the `trades_gui` folder.  
 If something is not clear open an issue and I will try to answer and solve a possible problem. Be aware that this GUI has been developed with aid of `opencode/GLM5.3Flash@openrouter`.  
 
-For better understanding on how `pytrades` combined with `PyDE` and `emcee` works, you can look at the `trades_emcee.py` and `trades_emcee_analysis.py`. 
+For better understanding on how `pytrades` combined with `PyDE` and `emcee` works, you can look at the `pytrades/trades_emcee_run.py` and `pytrades/trades_emcee_analysis.py` modules (the original standalone scripts are preserved in `backup_py/`). 
 This will also help the user to learn how to use the different part of `pytrades` and there are a few other notebooks to plot `PyDE` run, `emcee` chains, RV and OCs.  
 
 ---
+**`TRADES` v2.23.1 by Luca Borsato - 2026-12-03**
+
+- `TRADES` ready to be used as a package: `pytrades`.  
+- run and analysis with `emcee` (and othe samplers) as script commands.  
+- configuration folder GUI as `trades_config_gui` command (requires `pip install "pytrades[gui]"`).  
+
+
+**`TRADES` v2.23.0 by Luca Borsato - 2026-12-02**  
+
+`TRADES` is compatible with `python 3.14` and `numpy 2`, thanks to [Luca Malavolta](https://github.com/LucaMalavolta).  
+
 **`TRADES` v2.22.0 by Luca Borsato - 2026-09-24**  
 
 - When computing all the possible RVs in a "full" integration, the single planetary are returned alongside the "normal" RV of the star.  
